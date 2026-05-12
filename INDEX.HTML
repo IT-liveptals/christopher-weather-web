@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated sky background -->
+  <div class="sky-bg" id="skyBg"></div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loader">
+    <div class="spinner"></div>
+    <span>Fetching weather…</span>
+  </div>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">Sky<span>Cast</span></div>
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city…"
+          onkeydown="if(event.key==='Enter') searchCity()"
+        >
+        <button class="icon-btn" onclick="searchCity()" title="Search">
+          <i class="fas fa-magnifying-glass"></i>
+        </button>
+        <button class="icon-btn" onclick="getLocationWeather()" title="Use my location">
+          <i class="fas fa-location-crosshairs"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status / error bar -->
+    <div class="status-bar" id="statusBar">
+      <i class="fas fa-circle-info"></i>
+      <span id="statusMsg"></span>
+    </div>
+
+    <!-- Main card -->
+    <div class="main-card" id="mainCard">
+
+      <!-- Hero row -->
+      <div class="hero">
+        <div class="hero-left">
+          <div class="location-line">
+            <i class="fas fa-location-dot"></i> Current location
+          </div>
+          <div class="city-name" id="cityName">—</div>
+          <div class="country-time" id="countryTime">Loading…</div>
+          <div class="temp-row">
+            <div class="temp-main" id="tempMain">--</div>
+            <div class="temp-unit" id="unitToggle" onclick="toggleUnit()" title="Toggle °C / °F">°C</div>
+          </div>
+          <div class="feels-like" id="feelsLike">Feels like --</div>
+          <div class="description-badge">
+            <i class="fas fa-cloud-sun"></i>
+            <span id="descText">—</span>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="weather-icon-wrap">
+            <img id="weatherIcon" src="https://openweathermap.org/img/wn/01d@2x.png" alt="weather icon">
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip">
+        <div class="stat">
+          <i class="fas fa-water"></i>
+          <span class="stat-label">Humidity</span>
+          <span class="stat-value" id="humidity">--%</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-wind"></i>
+          <span class="stat-label">Wind</span>
+          <span class="stat-value" id="wind">-- km/h</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-eye"></i>
+          <span class="stat-label">Visibility</span>
+          <span class="stat-value" id="visibility">-- km</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-gauge-high"></i>
+          <span class="stat-label">Pressure</span>
+          <span class="stat-value" id="pressure">-- hPa</span>
+        </div>
+      </div>
+
+      <!-- Sun times -->
+      <div class="sun-strip">
+        <div class="sun-item">
+          <i class="fas fa-sun"></i>
+          <div>
+            <div class="sun-label">Sunrise</div>
+            <div class="sun-val" id="sunrise">--:--</div>
+          </div>
+        </div>
+        <div class="sun-item">
+          <i class="fas fa-moon"></i>
+          <div>
+            <div class="sun-label">Sunset</div>
+            <div class="sun-val" id="sunset">--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-day forecast -->
+      <div class="forecast-section">
+        <div class="section-label">7-Day Forecast</div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
